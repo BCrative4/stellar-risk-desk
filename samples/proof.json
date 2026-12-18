@@ -1,0 +1,10 @@
+{
+  "network": "testnet",
+  "accountId": "GCVATIQJUJFGDL42GBZ2LLDIAYXDACU4CG4XS7BZOQURNOZ6ONGOWJRR",
+  "friendbotTransactionHash": "5a9ba40668866e0e637618a650e29c6d444b9eabe0772c30f1647f9fef2d1450",
+  "ledger": null,
+  "createdAt": "2026-12-18T18:54:25.476Z",
+  "explorer": "https://stellar.expert/explorer/testnet/account/GCVATIQJUJFGDL42GBZ2LLDIAYXDACU4CG4XS7BZOQURNOZ6ONGOWJRR",
+  "horizon": "https://horizon-testnet.stellar.org/accounts/GCVATIQJUJFGDL42GBZ2LLDIAYXDACU4CG4XS7BZOQURNOZ6ONGOWJRR",
+  "note": "Fresh account funded by Friendbot. Secret seed stored only in private local file outside repo, never committed."
+}

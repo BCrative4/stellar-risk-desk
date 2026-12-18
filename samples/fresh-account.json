@@ -1,0 +1,66 @@
+{
+  "tool": "Stellar Risk Desk",
+  "network": "testnet",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "checkedAt": "2026-12-18T18:54:47.524Z",
+  "score": 75,
+  "verdict": "MEDIUM RISK",
+  "note": "Read only Horizon check. Not financial advice. Verify issuer from official source before sending value.",
+  "parts": [
+    {
+      "kind": "account",
+      "input": "GCVATIQJUJFGDL42GBZ2LLDIAYXDACU4CG4XS7BZOQURNOZ6ONGOWJRR",
+      "exists": true,
+      "score": 75,
+      "verdict": "MEDIUM RISK",
+      "summary": {
+        "xlmBalance": 10000,
+        "trustlineCount": 0,
+        "liquidityPoolShares": 0,
+        "subentryCount": 0,
+        "homeDomain": null,
+        "flags": {
+          "auth_required": false,
+          "auth_revocable": false,
+          "auth_immutable": false,
+          "auth_clawback_enabled": false
+        },
+        "thresholds": {
+          "low_threshold": 0,
+          "med_threshold": 0,
+          "high_threshold": 0
+        },
+        "signerCount": 1,
+        "lastModified": "2026-12-18T18:54:25Z",
+        "trustlines": []
+      },
+      "findings": [
+        {
+          "points": 0,
+          "label": "XLM balance ok",
+          "detail": "10000 XLM."
+        },
+        {
+          "points": -10,
+          "label": "No home domain",
+          "detail": "No stellar.toml identity anchor. Harder to verify who runs this account."
+        },
+        {
+          "points": -5,
+          "label": "Single signer, zero high threshold",
+          "detail": "One key controls everything. Key loss or theft is total."
+        },
+        {
+          "points": -10,
+          "label": "Empty fresh account shape",
+          "detail": "No trustlines and no subentries. Treat as unproven until history builds."
+        },
+        {
+          "points": 0,
+          "label": "Recent activity",
+          "detail": "1 recent transactions sampled, latest 2026-12-18T18:54:25Z."
+        }
+      ]
+    }
+  ]
+}

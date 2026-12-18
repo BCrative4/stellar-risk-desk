@@ -1,0 +1,67 @@
+{
+  "tool": "Stellar Risk Desk",
+  "network": "testnet",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "checkedAt": "2026-12-18T18:54:15.183Z",
+  "score": 90,
+  "verdict": "LOW RISK",
+  "note": "Read only Horizon check. Not financial advice. Verify issuer from official source before sending value.",
+  "parts": [
+    {
+      "kind": "asset",
+      "input": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "exists": true,
+      "score": 90,
+      "verdict": "LOW RISK",
+      "summary": {
+        "assetCode": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+        "holders": 190702,
+        "supplyAuthorized": 265448534.4382229,
+        "liquidityPools": 24,
+        "liquidityPoolAmount": 118242016.8290631,
+        "claimableBalances": 982,
+        "flags": {
+          "auth_required": false,
+          "auth_revocable": true,
+          "auth_immutable": false,
+          "auth_clawback_enabled": false
+        },
+        "issuerHomeDomain": "centre.io",
+        "issuerScore": 85,
+        "orderBook": {
+          "spreadPct": 10.000000712800015,
+          "bidDepthTop20": 1821.7094773,
+          "askDepthTop20": 48413.8050846
+        }
+      },
+      "findings": [
+        {
+          "points": 0,
+          "label": "Holder base",
+          "detail": "190702 authorized holders."
+        },
+        {
+          "points": 0,
+          "label": "Liquidity pools",
+          "detail": "24 pools, pool amount 118242016.8290631 USDC."
+        },
+        {
+          "points": -10,
+          "label": "Auth revocable",
+          "detail": "Issuer can freeze your trustline."
+        },
+        {
+          "points": 0,
+          "label": "Issuer home domain",
+          "detail": "centre.io"
+        },
+        {
+          "points": 0,
+          "label": "Spread versus XLM",
+          "detail": "10.00%."
+        }
+      ]
+    }
+  ]
+}

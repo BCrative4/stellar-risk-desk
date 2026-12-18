@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stellar Risk Desk</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #0b1020; color: #eef1ff; }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 40px; margin: 0 0 8px; }
+  .sub { color: #aab4d6; line-height: 1.5; }
+  .card { background: #141b33; border: 1px solid #26315c; border-radius: 16px; padding: 20px; margin-top: 20px; }
+  label { display: block; font-size: 13px; color: #aab4d6; margin: 14px 0 6px; }
+  input { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 10px; border: 1px solid #33407a; background: #0b1020; color: #fff; font-family: monospace; }
+  button { margin-top: 18px; padding: 12px 22px; border: 0; border-radius: 10px; background: #ffd60a; color: #111; font-weight: 700; cursor: pointer; }
+  button.secondary { background: #26315c; color: #eef1ff; margin-left: 8px; }
+  .score { font-size: 56px; font-weight: 800; }
+  .verdict { font-size: 20px; font-weight: 700; color: #ffd60a; }
+  li { margin: 8px 0; line-height: 1.45; }
+  code, pre { background: #0b1020; border-radius: 8px; }
+  pre { padding: 14px; overflow: auto; font-size: 12px; }
+  .warn { color: #ffb3b3; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Stellar Risk Desk</h1>
+  <p class="sub">Check a Stellar account, asset, issuer, trustlines, flags, liquidity pools and order book before you send value. Read only, Horizon testnet, no wallet connect, no keys, no signing.</p>
+
+  <div class="card">
+    <label>Account id, optional</label>
+    <input id="account" placeholder="G...">
+    <label>Asset code, optional</label>
+    <input id="asset" placeholder="USDC">
+    <label>Asset issuer, needed with asset code</label>
+    <input id="issuer" placeholder="G...">
+    <button id="run">Run risk check</button>
+    <button class="secondary" id="sample">Load testnet USDC sample</button>
+    <p class="sub" id="status"></p>
+  </div>
+
+  <div class="card" id="out" hidden>
+    <div class="score" id="score"></div>
+    <div class="verdict" id="verdict"></div>
+    <div id="findings"></div>
+    <h3>Raw JSON</h3>
+    <pre id="raw"></pre>
+  </div>
+
+  <div class="card">
+    <h3>How scoring works</h3>
+    <p class="sub">Start at 100. Deduct for missing account or asset, tiny holder base, no liquidity pools, clawback, revocable auth, no home domain, wide spread, thin bids, no history, and single signer control. Score is a triage signal, not financial advice. Always verify the issuer from the official source, because anyone can issue an asset with the same code.</p>
+  </div>
+</main>
+<script type="module">
+import { fullCheck } from "./src/risk.mjs";
+const $ = (id) => document.getElementById(id);
+$("sample").onclick = () => {
+  $("asset").value = "USDC";
+  $("issuer").value = "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5";
+  $("account").value = "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5";
+};
+$("run").onclick = async () => {
+  $("status").textContent = "Checking Horizon testnet...";
+  $("out").hidden = true;
+  try {
+    const result = await fullCheck({
+      account: $("account").value.trim() || undefined,
+      assetCode: $("asset").value.trim() || undefined,
+      assetIssuer: $("issuer").value.trim() || undefined,
+    });
+    $("score").textContent = result.score + " / 100";
+    $("verdict").textContent = result.verdict;
+    $("findings").innerHTML = result.parts.map((p) =>
+      "<h3>" + p.kind + " " + p.input + " : " + p.score + "</h3><ul>" +
+      p.findings.map((f) => "<li><b>" + (f.points ? f.points + " " : "") + f.label + "</b>. " + f.detail + "</li>").join("") +
+      "</ul>").join("");
+    $("raw").textContent = JSON.stringify(result, null, 2);
+    $("out").hidden = false;
+    $("status").textContent = "Done. " + result.note;
+  } catch (e) {
+    $("status").innerHTML = '<span class="warn">' + e.message + "</span>";
+  }
+};
+</script>
+</body>
+</html>

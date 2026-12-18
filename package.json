@@ -1,0 +1,1 @@
+{"description":"Read only Stellar account and asset risk checker using Horizon testnet","license":"MIT","name":"stellar-risk-desk","scripts":{"check":"node bin/check.mjs","demo":"python3 -m http.server 8080","test":"node test/smoke.mjs"},"type":"module","version":"0.1.0"}

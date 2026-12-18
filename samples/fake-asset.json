@@ -1,0 +1,25 @@
+{
+  "tool": "Stellar Risk Desk",
+  "network": "testnet",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "checkedAt": "2026-12-18T18:54:30.312Z",
+  "score": 5,
+  "verdict": "VERY HIGH RISK",
+  "note": "Read only Horizon check. Not financial advice. Verify issuer from official source before sending value.",
+  "parts": [
+    {
+      "kind": "asset",
+      "input": "FAKEUSD:GCVATIQJUJFGDL42GBZ2LLDIAYXDACU4CG4XS7BZOQURNOZ6ONGOWJRR",
+      "exists": false,
+      "score": 5,
+      "verdict": "VERY HIGH RISK",
+      "findings": [
+        {
+          "points": -95,
+          "label": "Asset not found on testnet",
+          "detail": "No trustlines or no such issuer pair. Classic fake token shape."
+        }
+      ]
+    }
+  ]
+}
