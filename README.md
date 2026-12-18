@@ -8,14 +8,14 @@ No wallet connect. No keys. No signing. No funds move. Data comes from the publi
 
 ## Live demo
 
-https://commandku.github.io/stellar-risk-desk/
+https://bcrative4.github.io/stellar-risk-desk/
 
 Click Load testnet USDC sample, then Run risk check.
 
 ## Run locally
 
 ```bash
-git clone https://github.com/commandku/stellar-risk-desk.git
+git clone https://github.com/BCrative4/stellar-risk-desk.git
 cd stellar-risk-desk
 npm test
 node bin/check.mjs --asset USDC --issuer GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5
